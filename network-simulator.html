@@ -61,15 +61,15 @@ button:disabled{opacity:.45;cursor:default}svg{display:block;overflow:visible}sv
 <h2 data-ko="장애 넣기">Inject a fault</h2>
 <label for="fh"><span data-ko="대상 도">Province</span><output id="ofh"></output><input id="fh" type="range" min="1" max="8" value="1"></label>
 <label for="fu"><span data-ko="대상 거점">Hub site</span><output id="ofu"></output><input id="fu" type="range" min="1" max="5" value="1"></label>
-<div class="row"><button id="f1"></button><button id="f2" data-ko="D12 정지">Stop its D12</button><button id="f3" data-ko="I20 정지">Stop its I20</button><button id="f4" data-ko="거점 전체 정지">Stop the whole site</button><button id="f0" data-ko="모두 복구">Restore all</button></div>
+<div class="row"><button id="f1"></button><button id="f2" data-ko="D12 정지">Stop its D12</button><button id="f3" data-ko="도 I20 정지">Stop the province I20</button><button id="f4" data-ko="거점 전체 정지">Stop the whole site</button><button id="f0" data-ko="모두 복구">Restore all</button></div>
 <p id="fmsg" class="m" aria-live="polite"></p>
 </div>
 <h2 data-ko="면 배정">Face allocation</h2>
 <p class="m" data-ko="연결 하나에 배정하는 면 수입니다. 늘리면 그 연결의 광코어가 배수로 늘어납니다.">Faces given to one link. Each extra face multiplies its optical cores.</p>
 <label for="g10"><span data-ko="VN10 (도시당)">VN10, per city</span><output id="og10"></output><input id="g10" type="range" min="1" max="4" value="1"></label>
-<label for="g16"><span data-ko="VN16 (거점당)">VN16, per hub site</span><output id="og16"></output><input id="g16" type="range" min="1" max="4" value="1"></label>
+<label for="g16"><span data-ko="VN16 (도당)">VN16, per province</span><output id="og16"></output><input id="g16" type="range" min="1" max="4" value="2"></label>
 <label for="g8"><span data-ko="HN8 (도시 간 연결당)">HN8, per city link</span><output id="og8"></output><input id="g8" type="range" min="1" max="3" value="2"></label>
-<label for="g12"><span data-ko="HN12 (구간당)">HN12, per span</span><output id="og12"></output><input id="g12" type="range" min="1" max="4" value="1"></label>
+<label for="g12"><span data-ko="HN12 (구간당)">HN12, per span</span><output id="og12"></output><input id="g12" type="range" min="1" max="4" value="2"></label>
 <label for="g20"><span data-ko="HN20 (구간당)">HN20, per span</span><output id="og20"></output><input id="g20" type="range" min="1" max="4" value="1"></label>
 <div class="row"><button id="swp" data-ko="부하 한계 찾기">Find the load limit</button></div>
 <div id="sw" aria-live="polite"></div>
@@ -99,10 +99,10 @@ button:disabled{opacity:.45;cursor:default}svg{display:block;overflow:visible}sv
 </dl>
 <h2 data-ko="백서 근거">Basis in the white papers</h2>
 <dl>
-<dt data-ko="주요거점을 잇는 국가 링">National ring through major hub sites</dt><dd data-ko="중심이 없는 하나의 연속 링. WP#35 §4.1, WP#36 §5.1. 두 백서는 도마다 허브 하나로 그리지만, 여기서는 설계자의 지정에 따라 도 안의 주요거점을 모두 지나감">One continuous ring without a centre, WP#35 §4.1 and WP#36 §5.1. Those papers draw one hub per province; here the ring passes every major hub site of the province, as the architect specifies.</dd>
+<dt data-ko="주요거점을 잇는 국가 링">National ring through major hub sites</dt><dd data-ko="중심이 없는 하나의 연속 링. WP#35 §4.1, WP#36 §5.1. 두 백서는 도마다 허브 하나로 그리지만, 여기서는 설계자의 지정에 따라 링이 도 안의 주요거점을 모두 지나고 I20은 도마다 하나임">One continuous ring without a centre, WP#35 §4.1 and WP#36 §5.1. Those papers draw one hub per province; here the ring passes every major hub site of the province and one I20 per province stands on it, as the architect specifies.</dd>
 <dt data-ko="도마다 여러 D12">Several D12 per province</dt><dd data-ko="D12의 경계는 행정구역이 아니라 O8 밀도로 정해짐. AAI는 D12마다 하나. WP#29 §5">The D12 boundary is a function of O8 density, not of administrative districts. One AAI per D12. WP#29 §5</dd>
-<dt data-ko="HN12">HN12</dt><dd data-ko="도 안과 도 경계에서 이웃한 D12끼리 잇는 구간. WP#36 §5.1, WP#37 §3.5">Spans between neighbouring D12, inside a province and across its border. WP#36 §5.1, WP#37 §3.5</dd>
-<dt data-ko="거점 안 VN16">VN16 inside a hub site</dt><dd data-ko="D12와 I20이 만나는 유일한 접점. 거점을 벗어나지 않음. WP#37 §3.5">The only junction of D12 and I20. It never leaves the site. WP#37 §3.5</dd>
+<dt data-ko="HN12">HN12</dt><dd data-ko="도 안과 도 경계에서 이웃한 D12끼리 잇는 메시. 자기 거점에 I20이 없는 D12는 이 메시를 거쳐 도의 I20에 닿음. WP#36 §5.1, WP#37 §3.5">A mesh between neighbouring D12, inside a province and across its border. A D12 without an I20 at its site reaches the I20 of its province over it. WP#36 §5.1, WP#37 §3.5</dd>
+<dt data-ko="거점 안 VN16">VN16 inside a hub site</dt><dd data-ko="D12와 I20이 만나는 유일한 접점으로 도마다 하나. 거점을 벗어나지 않음. WP#37 §3.5">The only junction of D12 and I20, one per province. It never leaves the site. WP#37 §3.5</dd>
 <dt data-ko="도시와 거점 VN10">VN10, city to hub</dt><dd data-ko="도시마다 자기를 맡은 D12로 가는 전용 병렬 E2E. 국가로 직접 가는 경로는 없음. WP#35 §5, WP#38 §9.3">Dedicated parallel E2E from each city to the D12 that serves it. No path goes straight from city to nation. WP#35 §5, WP#38 §9.3</dd>
 <dt data-ko="도시 간 HN8">HN8 between cities</dt><dd data-ko="도내 폐루프를 따라 이웃 도시와 수평 협력. WP#38 §9.1, §9.3">Horizontal cooperation along the intra-provincial loop. WP#38 §9.1, §9.3</dd>
 <dt data-ko="도 간 이웃 도시 HN8 (분홍)">HN8 across provinces (pink)</dt><dd data-ko="근접 메시는 구조적으로 이웃한 노드끼리 잇는 것이고 도 경계에서 멈추지 않음. WP#20 §2.1. 도시 간 직접 연결이 없다고 한 WP#35 §5와는 정리가 필요함">The proximity mesh joins structurally adjacent nodes and does not stop at a provincial border. WP#20 §2.1. WP#35 §5 says no city links directly to another; the two statements still have to be reconciled.</dd>
@@ -131,12 +131,15 @@ function build(nc,nw,nt,nx=3,per=6){
   const pr=Math.hypot(...pat[nw-1])||1;
   const I=[],D=[],O=[];
   const NC=SIZE.map(f=>Math.max(3,Math.round(nc*f)));
-  // every hub site holds a D12, an I20 and the VN16 between them; site count follows the cities served
-  const NS=NC.map(n=>Math.max(2,Math.ceil(n/per))),GAP=.55,TOT=NS.reduce((a,b)=>a+b+GAP,0);let run=0;
-  for(let h=0;h<HUB;h++){const m=NS[h];I.push([]);D.push([]);
-    for(let u=0;u<m;u++){const an=(run+u+.5)/TOT*2*Math.PI-Math.PI/2-NS[0]/TOT*Math.PI,x=Math.cos(an)*R,z=Math.sin(an)*R,i=node('I20',x,Y.I20,z,{h,u,an}),d=node('D12',x,Y.D12,z,{h,u,an,up:i});I[h].push(i);D[h].push(d);S.push([i,d]);link('VN16',d,i)}
+  // the ring passes every hub site; each site holds a D12, and one site per province also holds the I20.
+  // the other D12 reach that I20 over the HN12 mesh, so VN16 stays inside one site
+  const NS=NC.map(n=>Math.max(2,Math.ceil(n/per))),GAP=.55,TOT=NS.reduce((a,b)=>a+b+GAP,0);let run=0;const at=[];
+  for(let h=0;h<HUB;h++){const m=NS[h],mid=m>>1,U=[];
+    for(let u=0;u<m;u++){const an=(run+u+.5)/TOT*2*Math.PI-Math.PI/2-NS[0]/TOT*Math.PI,x=Math.cos(an)*R,z=Math.sin(an)*R,d=node('D12',x,Y.D12,z,{h,u,an});U.push(d);if(u===mid){at.push(S.length);I.push([node('I20',x,Y.I20,z,{h,u,an})])}S.push([I[h]?.[0],d])}
+    D.push(U);U.forEach((d,u)=>N[d].up=u===mid?I[h][0]:U[u+(u<mid?1:-1)]);link('VN16',U[mid],I[h][0]);if(m>2)link('HN12',U[0],U[m-1]);
     run+=m+GAP}
-  S.forEach(([i,d],q)=>{const[j,e]=S[(q+1)%S.length];link('HN20',i,j,q);link('HN12',d,e,q)});
+  S.forEach(([,d],q)=>link('HN12',d,S[(q+1)%S.length][1],[q]));
+  I.forEach(([i],h)=>{const c=[];for(let q=at[h];q!==at[(h+1)%HUB];q=(q+1)%S.length)c.push(q);link('HN20',i,I[(h+1)%HUB][0],c)});
   for(let h=0;h<HUB;h++){const C=[],nc=NC[h],m=NS[h],st=2*Math.PI/TOT*R,T=[];
     for(let c=0;c<nc;c++){const u=Math.floor(c*m/nc),k0=Math.ceil(u*nc/m),kn=Math.ceil((u+1)*nc/m)-k0,H=N[D[h][u]],a=(c-k0+.2+.6*rnd())/kn*2*Math.PI+u*1.3,q=.8+rnd()*.45,tx=Math.cos(a)*st*.4*q,rd=Math.sin(a)*27*q;
       T.push({tx:u*st+tx,rd,x:H.x+Math.cos(H.an)*rd-Math.sin(H.an)*tx,z:H.z+Math.sin(H.an)*rd+Math.cos(H.an)*tx,d:D[h][u]})}
@@ -159,7 +162,7 @@ function chain(G,i){const p=[i];while(G.N[i].up>=0)p.push(i=G.N[i].up);return p}
 // direct neighbours first and serve as detours otherwise.
 class Net{
   constructor(G){this.G=G;const id=this.id=new Map(),M=this.M=[];G.N.forEach((n,i)=>{if(FACES[n.k]>6){id.set(i,M.length);M.push(i)}});this.adj=M.map(()=>[]);
-    G.E.forEach((e,l)=>{const a=id.get(e.a),b=id.get(e.b);if(a==null||b==null)return;const w=e.k==='HN20'?.35:e.k[0]==='V'?1:e.k==='HN12'?2.1:3;this.adj[a].push([b,l,w]);this.adj[b].push([a,l,w])})}
+    G.E.forEach((e,l)=>{const a=id.get(e.a),b=id.get(e.b);if(a==null||b==null)return;const w=e.k==='HN20'?.7:e.k[0]==='V'?1:e.k==='HN12'?(G.N[e.a].h===G.N[e.b].h?.6:2.1):3;this.adj[a].push([b,l,w]);this.adj[b].push([a,l,w])})}
   // cheapest paths from s; g null means the nearest I20 reached through a D12 of the source's own province
   grow(s,g,dead,pen,all){const{G,M,adj}=this,n=M.length,D=new Float64Array(n).fill(1e9),V=new Uint8Array(n),F=new Int32Array(n).fill(-1),T=g==null?-1:this.id.get(g),h=G.N[s].h;D[this.id.get(s)]=0;
     for(;;){let x=-1,b=1e9;for(let i=0;i<n;i++)if(!V[i]&&D[i]<b){b=D[i];x=i}if(x<0)return{F,x:-1};V[x]=1;if(!all&&(x===T||(T<0&&G.N[M[x]].k==='I20')))return{F,x};
@@ -171,7 +174,7 @@ class Net{
   alt(p,i,dead,trees){while(p.R.length<=i&&p.n<7){p.n++;const L=p.n===1?this.first(p.s,p.g,dead,trees):this.one(p.s,p.g,dead,p.pen);if(!L){p.n=9;break}const k=L.join();if(!p.seen.has(k)){p.seen.add(k);p.R.push(L)}for(const l of L)p.pen.set(l,(p.pen.get(l)||0)+2.5)}return i<5?p.R[i]:undefined}
 }
 const FACES={T4:4,H6:6,O8:8,D12:12,I20:20};
-function spans(G,cuts){const d=new Uint8Array(G.E.length);G.E.forEach((e,i)=>{if(e.s!=null&&cuts.has(e.s))d[i]=1});return d}
+function spans(G,cuts){const d=new Uint8Array(G.E.length);G.E.forEach((e,i)=>{if(e.s?.some(q=>cuts.has(q)))d[i]=1});return d}
 function walk(G,s,L){const o=[s];let at=s;for(const l of L){const e=G.E[l];at=e.a===at?e.b:e.a;o.push(at)}return o}
 function cross(G,a,b,cuts){const A=chain(G,a),B=chain(G,b),oA=A.find(i=>G.N[i].k==='O8'),oB=B.find(i=>G.N[i].k==='O8'),L=new Net(G).one(oA,oB,spans(G,cuts));if(!L)return null;const w=walk(G,oA,L),s=[];
   for(const i of w){const h=G.N[i].h;if(s.at(-1)!==h)s.push(h)}
@@ -204,7 +207,7 @@ class Sim{
     for(;;){const e=this.q[0]?.t??Infinity;if(Math.min(e,na)>end)break;if(e<=na){this.t=e;const q=this.pop();if(q.L)this.drop(q)}else{this.t=na;this.arrive();na=this.t-Math.log(1-this.rnd())*HOLD/(this.o.L*this.O.length)}}
     this.t=end;this.b[2]+=dt;if(this.b[2]>=2){this.hist.push([this.b[0]?this.b[1]/this.b[0]:0,this.live]);if(this.hist.length>90)this.hist.shift();this.b=[0,0,0]}}
   fault(k,h,u=0){if(k&&!this.fa.some(f=>f.join()===[k,h,u].join()))this.fa.push([k,h,u]);if(!k)this.fa=[];this.dead.fill(0);this.P=new Map();this.trees=new Map();const G=this.G,off=i=>G.E.forEach((e,l)=>{if(e.a===i||e.b===i)this.dead[l]=1});
-    for(const[f,x,y]of this.fa){if(f==='cut')spans(G,new Set([x])).forEach((d,l)=>{if(d)this.dead[l]=1});const z=Math.min(y,G.D[x].length-1);if(f==='D12'||f==='site')off(G.D[x][z]);if(f==='I20'||f==='site')off(G.I[x][z])}
+    for(const[f,x,y]of this.fa){if(f==='cut')spans(G,new Set([x])).forEach((d,l)=>{if(d)this.dead[l]=1});const z=Math.min(y,G.D[x].length-1);if(f==='D12'||f==='site')off(G.D[x][z]);if(f==='I20'||(f==='site'&&G.N[G.I[x][0]].u===z))off(G.I[x][0])}
     const hit=this.q.filter(q=>q.L&&q.L.some(l=>this.dead[l]));hit.forEach(q=>this.drop(q));let ok=0;for(const q of hit){const L=this.route(q);if(L){this.take(q,L);ok++;this.on?.(q,true)}}
     this.heal+=ok;this.lost+=hit.length-ok;return[hit.length,ok]}
   util(k){let m=0,s=0;const a=this.kinds[k];for(const i of a){const u=this.use[i]/this.cap[i];s+=u;if(u>m)m=u}return[s/a.length,m]}
@@ -237,7 +240,7 @@ const seg=(o,a,b,ca,cb,t0,t1,ph)=>o.push(...a,...ca,t0,ph,...b,...cb,t1,ph);
 const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),P=n=>[n.x,n.y,n.z];
 // points along a link: ring spans follow the circle, the rest run straight or gently arched
 function pts(k,a,b,n){const o=[];for(let i=0;i<=n;i++){const t=i/n;
-  if(k==='HN20'||k==='HN12'){const A=Math.atan2(a.z,a.x);let d=Math.atan2(b.z,b.x)-A;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;const q=mix([Math.hypot(a.x,a.z)],[Math.hypot(b.x,b.z)],t)[0];o.push([Math.cos(A+d*t)*q,a.y,Math.sin(A+d*t)*q])}
+  if(k==='HN20'||k==='HN12'){const A=Math.atan2(a.z,a.x);let d=Math.atan2(b.z,b.x)-A;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;const q=R-(k==='HN12'&&a.h===b.h&&Math.abs(a.u-b.u)>1?16*Math.sin(Math.PI*t):0);o.push([Math.cos(A+d*t)*q,a.y,Math.sin(A+d*t)*q])}
   else{const q=mix(P(a),P(b),t);if(k==='VN10')q[1]=a.y+(b.y-a.y)*t*t;if(k==='HN8')q[1]+=Math.sin(t*Math.PI)*2;if(k==='HN8X')q[1]+=Math.sin(t*Math.PI)*5;o.push(q)}}return o}
 function strands(o,k,a,b,ca,cb,m,rad){const n=k==='VN16'?2:k==='HN8'?6:14,L=pts(k,a,b,n);
   for(let j=0;j<m;j++){const an=j/m*6.283,ph=(j*.618+a.h*.37+(a.c||0)*.21)%1;let pv;
@@ -247,7 +250,7 @@ function strands(o,k,a,b,ca,cb,m,rad){const n=k==='VN16'?2:k==='HN8'?6:14,L=pts(
 const f=(1+5**.5)/2,s3=[-1,1],V={T4:[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]],H6:[],O8:[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]],D12:[],I20:[]};
 for(const a of s3)for(const b of s3){for(const c of s3){V.H6.push([a,b,c]);V.D12.push([a,b,c])}V.D12.push([0,a/f,b*f],[a/f,b*f,0],[a*f,0,b/f]);V.I20.push([0,a,b*f],[a,b*f,0],[a*f,0,b])}
 const WF={};for(const k in V){const v=V[k].map(p=>p.map(x=>x/Math.hypot(...V[k][0])));let mn=9;const d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);v.forEach((a,i)=>v.forEach((b,j)=>{if(i<j)mn=Math.min(mn,d(a,b))}));WF[k]=[];v.forEach((a,i)=>v.forEach((b,j)=>{if(i<j&&d(a,b)<mn*1.01)WF[k].push([a,b])}))}
-const SZ={T4:.32,H6:.42,O8:1.9,D12:3,I20:3.8},GLOW={T4:1.5,H6:2.1,O8:6.5,D12:10,I20:13};
+const SZ={T4:.32,H6:.42,O8:1.9,D12:3,I20:5},GLOW={T4:1.5,H6:2.1,O8:6.5,D12:10,I20:18};
 function rebuild(){const was=sim;if(sim)finish();const c=cfg();$('oc').value=c[0];$('ow').value=c[1];$('ot').value=c[2];$('ox').value=c[3];$('od').value=c[4];G=build(...c);const L={},PT={},W={},H=[];
   for(const n of G.N){(PT[n.k]??=[]).push(n.x,n.y,n.z,...col[n.k],GLOW[n.k],0);const w=W[n.k]??=[];for(const[a,b]of WF[n.k])seg(w,P(n).map((v,i)=>v+a[i]*SZ[n.k]),P(n).map((v,i)=>v+b[i]*SZ[n.k]),col[n.k],col[n.k],0,0,0);if(FACE[n.k]>6)H.push(n.x,n.y,n.z,...col[n.k],GLOW[n.k]*1.15,1)}outs();
   for(const e of G.E){const a=G.N[e.a],b=G.N[e.b];if(/HN[12]/.test(e.k))continue;const o=L[e.k]??=[],m=STR[e.k];if(m)strands(o,e.k,a,b,ec(e,a),ec(e,b),...m);else seg(o,P(a),P(b),col[a.k],col[b.k],0,1,(e.a*.618)%1)}
@@ -255,16 +258,16 @@ function rebuild(){const was=sim;if(sim)finish();const c=cfg();$('oc').value=c[0
   for(const k in TI)$('n'+k).textContent=fmt(PT[k].length/8);$('nh').textContent=fmt(H.length/8);
   sumup();pick=-1;path=null;mode=null;pair=null;drawCuts();show();dirty=true;if(was)begin()}
 const sumup=()=>$('sum').textContent=t2(`${fmt(G.N.length)} nodes, ${fmt(G.E.length)} links`,`노드 ${fmt(G.N.length)}개, 연결 ${fmt(G.E.length)}개`);
-const sn=i=>{const n=G.N[G.S[i%G.S.length][0]];return`${n.h+1}-${n.u+1}`},span=i=>sn(i)+'–'+sn(i+1);
+const sn=i=>{const n=G.N[G.S[i%G.S.length][1]];return`${n.h+1}-${n.u+1}`},span=i=>sn(i)+'–'+sn(i+1);
 function drawCuts(){const o=[],X=spans(G,cuts);for(const k of['HN20','HN12']){const q=[];G.E.forEach((e,i)=>{if(e.k!==k)return;const a=G.N[e.a],b=G.N[e.b],c=X[i]?RED:col[a.k];strands(X[i]?o:q,k,a,b,c,c,...STR[k])});up(k,q)}up('cut',o)}
 
 const kind=(a,b)=>{const s=a.k+b.k,m={T4H6:'VN5',H6O8:'VN7',H6H6:'HN6',O8D12:'VN10',D12I20:'VN16',T4O8:'T4–O8',I20I20:'HN20',D12D12:'HN12',O8O8:a.h===b.h?'HN8':'HN8X'};return m[s]||m[b.k+a.k]};
-const name=n=>{const c=t2(`Province ${n.h+1}, city ${n.c+1}, `,`도 ${n.h+1} 도시 ${n.c+1} `);return n.k==='I20'||n.k==='D12'?t2(`Hub site ${n.h+1}-${n.u+1}, ${n.k}`,`거점 ${n.h+1}-${n.u+1} ${n.k}`):c+n.k};
+const name=n=>{const c=t2(`Province ${n.h+1}, city ${n.c+1}, `,`도 ${n.h+1} 도시 ${n.c+1} `);return n.k==='I20'?t2(`Province ${n.h+1}, I20`,`도 ${n.h+1} I20`):n.k==='D12'?t2(`Hub site ${n.h+1}-${n.u+1}, ${n.k}`,`거점 ${n.h+1}-${n.u+1} ${n.k}`):c+n.k};
 function setPath(p){path=p;const o=[],q=[];if(p)for(let i=0;i<p.length;i++){const a=G.N[p[i]];q.push(a.x,a.y,a.z,1,1,1,GLOW[a.k]*(FACE[a.k]>8?.5:.8),0);if(i<p.length-1){const b=G.N[p[i+1]],k=kind(a,b),n=/HN|VN10/.test(k)?14:1,flip=k==='VN10'&&a.k==='D12';let L=flip?pts(k,b,a,n).reverse():pts(k,a,b,n);
   for(let j=0;j<8;j++){const r=j?.05+.02*Math.hypot(b.x-a.x,b.y-a.y,b.z-a.z)**.5:0,an=j*.9;for(let x=0;x<n;x++){const F=u=>[L[u][0]+Math.cos(an)*r,L[u][1]+Math.sin(an)*r,L[u][2]+Math.sin(an)*r];seg(o,F(x),F(x+1),[1,1,1],[1,1,1],x/n,(x+1)/n,.1)}}}}
   up('path',o);up('ppath',q);dirty=true}
 function show(){const el=$('info');let h='';const li=a=>'<ol>'+a.map(x=>`<li>${x}</li>`).join('')+'</ol>',nt=x=>`<p class="m" style="margin:8px 0 0">${x}</p>`;
-  if(mode==='loop'){const six=G.N[path[1]].k==='H6';h=`<strong>${t2('Intent loop','의도 루프')}</strong>`+li([six?'T4 → H6 (VN5)':t2('T4 → O8, direct access','T4 → O8 직접 접속'),...(six?['H6 → O8 (VN7)']:[]),t2('O8: the PAI receives the intent and records it in the HBF','O8: PAI가 의도를 접수, HBF에 기록'),t2(`O8 → ${name(G.N[path.at(-2)])} (VN10): the AAI of this area verifies it`,`O8 → ${name(G.N[path.at(-2)])} (VN10), 이 구역의 AAI가 정당성을 검증`),t2('D12 → I20 (VN16): the AsAI executes','D12 → I20 (VN16), AsAI가 실행')])+nt(t2('Once recorded and processed, execution returns along the same path in reverse.','기록과 처리가 끝나면 실행은 같은 경로를 역방향으로 돌아옵니다.'))}
+  if(mode==='loop'){const six=G.N[path[1]].k==='H6';h=`<strong>${t2('Intent loop','의도 루프')}</strong>`+li([six?'T4 → H6 (VN5)':t2('T4 → O8, direct access','T4 → O8 직접 접속'),...(six?['H6 → O8 (VN7)']:[]),t2('O8: the PAI receives the intent and records it in the HBF','O8: PAI가 의도를 접수, HBF에 기록'),...(D=>[t2(`O8 → ${name(D[0])} (VN10): the AAI of this area verifies it`,`O8 → ${name(D[0])} (VN10), 이 구역의 AAI가 정당성을 검증`),...(D.length>1?[t2(`Across the D12 mesh to ${name(D.at(-1))} (HN12)`,`D12 메시를 따라 ${name(D.at(-1))}으로 (HN12)`)]:[])])(path.map(i=>G.N[i]).filter(n=>n.k==='D12')),t2('D12 → I20 (VN16): the AsAI executes','D12 → I20 (VN16), AsAI가 실행')])+nt(t2('Once recorded and processed, execution returns along the same path in reverse.','기록과 처리가 끝나면 실행은 같은 경로를 역방향으로 돌아옵니다.'))}
   else if(mode==='near'){const a=G.N[path[2]],b=G.N[path[3]];h=`<strong>${t2(`Province ${a.h+1}, city ${a.c+1} to province ${b.h+1}, city ${b.c+1}`,`도 ${a.h+1} 도시 ${a.c+1}에서 도 ${b.h+1} 도시 ${b.c+1}까지`)}</strong>T4 → H6 → O8 → O8 → H6 → T4<br>${t2('Joined directly over HN8, without passing a hub.','거점을 거치지 않고 HN8로 바로 이어집니다.')}`}
   else if(mode==='e2e'&&path){const r=pair.r,q=r.s.map(x=>x+1).join(' → ');h=`<strong>${t2(`Province ${r.s[0]+1} to province ${r.s.at(-1)+1}`,`도 ${r.s[0]+1}에서 도 ${r.s.at(-1)+1}까지`)}</strong>${t2(`${path.length} nodes over ${r.via.split(', ').map(nm).join(', ')}<br>Provinces ${q}`,`노드 ${path.length}개, ${r.via.split(', ').map(nm).join(', ')} 사용<br>도 순서 ${q}`)}`+(cuts.size?nt(t2('This path avoids the cut spans.','절단된 구간을 피한 경로입니다.')):'')}
   else if(mode==='e2e')h=`<strong>${t2('No path left','남은 경로가 없음')}</strong>${t2('Every route between the two provinces is cut.','두 도 사이의 모든 경로가 끊겼습니다.')}`;
@@ -280,7 +283,7 @@ $('loop').onclick=()=>goLoop(rT());
 $('near').onclick=()=>{const B=G.E.filter(e=>e.k==='HN8X'),e=B[Math.random()*B.length|0],T=o=>G.N.findIndex(n=>n.k==='T4'&&G.N[n.up].up===o&&n.t===0);mode='near';pick=-1;pair=null;
   setPath([...chain(G,T(e.a)).slice(0,3),...chain(G,T(e.b)).slice(0,3).reverse()]);const a=G.N[e.a],b=G.N[e.b];fly({x:(a.x+b.x)/2,y:12,z:(a.z+b.z)/2,d:120});show()};
 $('e2e').onclick=()=>{const h=Math.random()*8|0;pair={a:rT(h),b:rT((h+2+(Math.random()*2|0))%8)};goE2E();view(0)};
-$('cut').onclick=()=>{if(!pair||mode!=='e2e')pair={a:rT(0),b:rT(2)};if(!pair.r)pair.r=cross(G,pair.a,pair.b,cuts);if(pair.r){const L=pair.r.L.map(l=>G.E[l]).filter(e=>e.s!=null);if(L.length)cuts.add(L[0].s)}drawCuts();goE2E();view(0)};
+$('cut').onclick=()=>{if(!pair||mode!=='e2e')pair={a:rT(0),b:rT(2)};if(!pair.r)pair.r=cross(G,pair.a,pair.b,cuts);if(pair.r){const L=pair.r.L.map(l=>G.E[l]).filter(e=>e.s!=null);if(L.length)cuts.add(L[0].s[0])}drawCuts();goE2E();view(0)};
 $('clr').onclick=()=>{cuts.clear();drawCuts();mode=null;pair=null;pick=-1;setPath(null);show()};
 
 $('tiers').innerHTML=Object.entries(TI).map(([k,v])=>`<button class="t" id="t${k}" aria-pressed="true" style="--c:var(--${k})"><i></i><b>${k}</b><span id="d${k}"></span><em style="font-style:normal" id="n${k}"></em></button>`).join('');
@@ -292,7 +295,7 @@ let tm;for(const i of['nc','nw','nt','nx','nd'])$(i).oninput=()=>{const c=cfg();
 const cam={x:0,y:18,z:0,d:400,yaw:.38,pt:.62};let goal=null,Mx,w=1,h=1,dpr=1;
 const fit=()=>Math.max(1,1.02/(w/h));
 const fly=g=>{goal={yaw:cam.yaw,pt:.5,...g,d:g.d*fit()};if(calm){Object.assign(cam,goal);goal=null}dirty=true};
-function view(i){const n=pick>=0?G.N[pick]:path?G.N[path[0]]:G.N.find(n=>n.k==='O8'&&n.h===1),H=(q=>({x:q.reduce((a,i)=>a+G.N[i].x,0)/q.length,z:q.reduce((a,i)=>a+G.N[i].z,0)/q.length}))(G.I[n.h]),C=G.N.find(q=>q.k==='O8'&&q.h===n.h&&q.c===(n.c??0));
+function view(i){const n=pick>=0?G.N[pick]:path?G.N[path[0]]:G.N.find(n=>n.k==='O8'&&n.h===1),H=(q=>({x:q.reduce((a,i)=>a+G.N[i].x,0)/q.length,z:q.reduce((a,i)=>a+G.N[i].z,0)/q.length}))(G.D[n.h]),C=G.N.find(q=>q.k==='O8'&&q.h===n.h&&q.c===(n.c??0));
   fly([{x:0,y:12,z:0,d:445,pt:.62},{x:H.x,y:26,z:H.z,d:205,pt:.45},{x:C.x,y:6,z:C.z,d:46,pt:.42},{x:0,y:0,z:0,d:560,pt:1.5}][i])}
 for(let i=0;i<4;i++)$('v'+i).onclick=()=>view(i);
 function mat(){const F=1/Math.tan(.42),n=.5,fr=3000,cp=Math.cos(cam.pt),ey=[cam.x+cam.d*cp*Math.sin(cam.yaw),cam.y+cam.d*Math.sin(cam.pt),cam.z+cam.d*cp*Math.cos(cam.yaw)];
@@ -314,7 +317,7 @@ function render(t){if(goal){let far=0;for(const k in goal){const d=goal[k]-cam[k
   use(PP,{s:cv.height/(2*Math.tan(.42)),mn:1.4*dpr});for(const k in TI)if(on[k])draw(PP,'p'+k,(k==='T4'?.7*dens:k==='H6'?.6*dens:.8)*dim,gl.POINTS);if(on.hbf)draw(PP,'hbf',.7*dim,gl.POINTS);
   if(sim)draw(PP,'fly',.95,gl.POINTS);
   if(path){use(LP,{t:t*3,k:calm?0:1});draw(LP,'path',.3,gl.LINES);use(PP,{s:cv.height/(2*Math.tan(.42)),mn:7*dpr});draw(PP,'ppath',.8,gl.POINTS)}
-  for(let i=0;i<8;i++)put($('h'+i),G.N[G.I[i][G.I[i].length>>1]],7,on.I20||on.D12);const s=$('sel');if(pick>=0){s.textContent=name(G.N[pick]);put(s,G.N[pick],SZ[G.N[pick].k]+.6)}else s.style.visibility='hidden'}
+  for(let i=0;i<8;i++)put($('h'+i),G.N[G.I[i][0]],8,on.I20||on.D12);const s=$('sel');if(pick>=0){s.textContent=name(G.N[pick]);put(s,G.N[pick],SZ[G.N[pick].k]+.6)}else s.style.visibility='hidden'}
 // input
 const pt=new Map();let drag=false,touched=false,mv=0,pd=0;
 cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);drag=true;touched=true;goal=null;if(pt.size===1)mv=0;pd=0};
@@ -328,7 +331,7 @@ cv.oncontextmenu=e=>e.preventDefault();cv.addEventListener('wheel',e=>{e.prevent
 // simulation view
 let sim=null,playing=false,geo={},fl=[],last=0,ui=0;const SP=[1,10,60],YEL=[1,.82,.2],SK=['VN7','VN10','VN16','HN8','HN8X','HN12','HN20'];
 const opt=()=>{const[nc,nw]=cfg();const net=sim?.net;return{net,L:+$('sl').value,x:$('sx').value/100,nc,nw,f:{VN10:+$('g10').value,VN16:+$('g16').value,HN8:+$('g8').value,HN8X:+$('g8').value,HN12:+$('g12').value,HN20:+$('g20').value}}};
-const site=()=>G.S.findIndex(x=>x[0]===G.I[$('fh').value-1][Math.min(+$('fu').value,G.I[$('fh').value-1].length)-1]);
+const site=()=>G.S.findIndex(x=>x[1]===G.D[$('fh').value-1][Math.min(+$('fu').value,G.D[$('fh').value-1].length)-1]);
 function outs(){$('osl').value=$('sl').value;$('osx').value=$('sx').value+'%';$('osp').value=SP[$('sp').value]+'×';for(const k of['10','16','8','12','20'])$('og'+k).value=$('g'+k).value;if(G){const h=+$('fh').value,m=G.D[h-1].length;$('fu').max=m;const u=Math.min(m,+$('fu').value);$('ofh').value=h;$('ofu').value=`${h}-${u}`;$('f1').textContent=t2('Cut span ','구간 절단 ')+span(site())}}
 function geoms(){geo={};for(const k in STR)geo[k]={a:[],r:[]};G.E.forEach((e,i)=>{const g=geo[e.k];if(!g)return;const a=G.N[e.a],b=G.N[e.b],s=g.a.length;strands(g.a,e.k,a,b,ec(e,a),ec(e,b),...STR[e.k]);g.r.push([i,s,g.a.length])});for(const k in geo){geo[k].a=new Float32Array(geo[k].a);geo[k].o=geo[k].a.slice()}}
 function paint(){for(const k in geo){const{a,o,r}=geo[k];for(const[i,s,e]of r){const d=sim.dead[i],u=sim.use[i]/sim.cap[i],hot=d?RED:u>=.9?YEL:null,m=k==='HN8X'?.65+u*.5:.22+u*.95;for(let j=s;j<e;j+=8)for(let c=0;c<3;c++)a[j+3+c]=hot?hot[c]:o[j+3+c]*m}const b=buf[k];gl.bindBuffer(gl.ARRAY_BUFFER,b.b);gl.bufferData(gl.ARRAY_BUFFER,a,gl.DYNAMIC_DRAW);b.n=a.length/8}dirty=true}
@@ -345,7 +348,7 @@ function stat(){const s=sim;$('k1').textContent=s.off?pc(1-s.blk/s.off,2):'–';
   const w=Object.entries(s.why).sort((a,b)=>b[1]-a[1]);$('why').textContent=w.length?t2('Blocked at: ','막힌 이유: ')+w.slice(0,3).map(([k,v])=>`${nm(k)} ${pc(v/s.blk,0)}`).join(', '):t2('No blocked requests.','막힌 요청이 없습니다.');if(s.offL&&s.blkL)$('why').textContent+=t2(`. Intent loops set up: ${pc(1-s.blkL/s.offL)}`,`. 의도 루프 성립률 ${pc(1-s.blkL/s.offL)}`);
   const h=s.hist,W=$('spark').clientWidth||280,mx=Math.max(.05,...h.map(x=>x[0]));$('spark').innerHTML=`<line x1="0" x2="${W}" y1="55" y2="55" stroke="#3a3050"/><polyline fill="none" stroke="#ffd133" stroke-width="2" points="${h.map((x,i)=>`${i/89*W},${54-x[0]/mx*48}`).join(' ')}"/>`;$('sk').textContent=t2(`Share blocked in the last ${h.length*2} s; the top is ${pc(mx,0)}. The bars show the busiest link of each kind.`,`최근 ${h.length*2}초 막힌 비율, 위 끝 ${pc(mx,0)}. 아래 막대는 가장 붐비는 연결의 점유율입니다.`);if(pick>=0)show()}
 for(const i of['sl','sx','sp','g10','g16','g8','g12','g20','fh','fu'])$(i).addEventListener('input',()=>{outs();if(sim){Object.assign(sim.o,opt());sim.faces();if(/^(s[lx]|g)/.test(i))sim.clear();stat();paint()}});
-const at=(h,u)=>`${h+1}-${Math.min(u+1,G.D[h].length)}`,FN={cut:i=>t2('span ','구간 ')+span(i)+t2(' cut',' 절단'),D12:(h,u)=>`D12 ${at(h,u)}${t2(' down',' 정지')}`,I20:(h,u)=>`I20 ${at(h,u)}${t2(' down',' 정지')}`,site:(h,u)=>t2(`site ${at(h,u)} down`,`거점 ${at(h,u)} 전체 정지`)};let hit=null;
+const at=(h,u)=>`${h+1}-${Math.min(u+1,G.D[h].length)}`,FN={cut:i=>t2('span ','구간 ')+span(i)+t2(' cut',' 절단'),D12:(h,u)=>`D12 ${at(h,u)}${t2(' down',' 정지')}`,I20:h=>t2(`I20 of province ${h+1} down`,`도 ${h+1} I20 정지`),site:(h,u)=>t2(`site ${at(h,u)} down`,`거점 ${at(h,u)} 전체 정지`)};let hit=null;
 const fmsg=()=>$('fmsg').textContent=!hit?'':hit[0]?t2(`Now: ${sim.fa.map(f=>FN[f[0]](f[1],f[2])).join(', ')}. ${fmt(hit[2])} of ${fmt(hit[1])} affected connections moved to another path.`,`${sim.fa.map(f=>FN[f[0]](f[1],f[2])).join(', ')}. 걸려 있던 연결 ${fmt(hit[1])}개 중 ${fmt(hit[2])}개를 다른 경로로 옮겼습니다.`):t2('Everything is restored. New requests use the normal paths.','모두 복구했습니다. 새 요청부터 원래 경로를 씁니다.');
 const hurt=k=>()=>{sim.clear();hit=[k,...sim.fault(k,k==='cut'?site():$('fh').value-1,$('fu').value-1)];fmsg();stat();paint()};
 $('f1').onclick=hurt('cut');$('f2').onclick=hurt('D12');$('f4').onclick=hurt('site');$('f3').onclick=hurt('I20');$('f0').onclick=hurt(null);
