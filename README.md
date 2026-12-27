@@ -2,8 +2,10 @@ velsanet-whitepapers
 
 Structural white papers defining the architectural foundations of Velsanet.
 
-This repository contains architectural documents only.
-No executable code is included.
+This repository contains architectural documents and interactive pages that illustrate them.
+They are not a product implementation.
+
+Network simulator (English / Korean): https://joa337.github.io/velsanet-whitepapers/network-simulator.html
 
 Purpose of This Repository
 
